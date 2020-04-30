@@ -94,3 +94,6 @@ If you start your own new NeumannSsg site, it will *always* clone from the origi
 TODO: Add additional security by looking at file and or folder hashes?
 
 Please come forward with security issues of you find any.
+
+## Nuxt
+Current version used by neumannssg of Nuxt is 2.4.0 with Vuetify 1.5.0
