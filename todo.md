@@ -1,6 +1,6 @@
 - [ ] https://blog.logrocket.com/how-to-set-up-and-code-nuxt-js-apps-fully-in-typescript/
 - [ ] https://vuejsdevelopers.com/2019/05/20/7-nuxt-tips-revisited/
-- [ ] https://medium.com/@gogl.alex/how-to-properly-set-up-eslint-with-prettier-for-vue-or-nuxt-in-vscode-e42532099a9c
+- [x] https://medium.com/@gogl.alex/how-to-properly-set-up-eslint-with-prettier-for-vue-or-nuxt-in-vscode-e42532099a9c
 - [ ] Set up propper testing (unit, integration, etc.)
 - [ ] Configure metalsmith
 - [ ] (optional) Update client on release of new version
@@ -14,3 +14,4 @@
 - [ ] Preview (with base64 encoded images and inline javascript and css)
 - [ ] (optional) Switch to https://github.com/isomorphic-git/lightning-fs
 - [ ] A simpler interface with a WYSIWYG markdown editor (maybe: https://nhn.github.io/tui.editor/latest/tutorial-example02-editor-with-horizontal-preview)
+- [x] Setup propper debugging https://medium.com/js-dojo/debugging-nuxt-js-with-vs-code-60a1a9e75cf6 and https://medium.com/@robertoandres24/it-was-necessary-to-add-this-96a5a1501a78
