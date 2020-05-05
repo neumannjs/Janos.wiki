@@ -1,17 +1,21 @@
 - [ ] https://blog.logrocket.com/how-to-set-up-and-code-nuxt-js-apps-fully-in-typescript/
-- [ ] https://vuejsdevelopers.com/2019/05/20/7-nuxt-tips-revisited/
+- [x] https://vuejsdevelopers.com/2019/05/20/7-nuxt-tips-revisited/
 - [x] https://medium.com/@gogl.alex/how-to-properly-set-up-eslint-with-prettier-for-vue-or-nuxt-in-vscode-e42532099a9c
-- [ ] Set up propper testing (unit, integration, etc.)
+- [ ] Set up proper testing (unit, integration, etc.)
 - [ ] Configure metalsmith
 - [ ] (optional) Update client on release of new version
-- [ ] Clean up code editor
+- [x] Clean up code editor
 - [ ] Look at https://codesandbox.io/ it has an interesting interface
-- [ ] Integrate Github flow (creaet tree, commit and push) with nice interface
+- [x] Integrate Github flow (create tree, commit and push) with nice interface
 - [ ] Choose template from template repository
-- [ ] Interface for creating first neumannssg repo (or direct to existent repo) via the oAuth flow
+- [x] Interface for creating first neumannssg repo (or direct to existent repo) via the oAuth flow
 - [ ] Interface for switching between neumannssg repos and create new ones. (via the access code flow)
 - [ ] Extract templates and components (now all logic is in the default template)
 - [ ] Preview (with base64 encoded images and inline javascript and css)
 - [ ] (optional) Switch to https://github.com/isomorphic-git/lightning-fs
-- [ ] A simpler interface with a WYSIWYG markdown editor (maybe: https://nhn.github.io/tui.editor/latest/tutorial-example02-editor-with-horizontal-preview)
+- [ ] (optional) A simpler interface with a WYSIWYG markdown editor (maybe: https://nhn.github.io/tui.editor/latest/tutorial-example02-editor-with-horizontal-preview)
 - [x] Setup propper debugging https://medium.com/js-dojo/debugging-nuxt-js-with-vs-code-60a1a9e75cf6 and https://medium.com/@robertoandres24/it-was-necessary-to-add-this-96a5a1501a78
+- [ ] Logging https://github.com/webcore-it/nuxt-log
+- [ ] Add (API) documentation http://documentation.js.org/ https://www.hongkiat.com/blog/source-code-comment-styling-tips/ https://github.com/lightningnetwork/lnd/blob/master/docs/code_contribution_guidelines.md
+- [ ] Setup CI
+- [ ] I10N

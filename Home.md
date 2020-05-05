@@ -59,7 +59,7 @@ The whole flow now works like this.
 1. The Neumannssg client starts the flow by redirecting to the authorization_endpoint (which is https://github.com/login/oauth/authorize) passing the client_id and state.
 2. The resource owner (the Github user) logs on and consents.
 3. Github redirects to the authorization callback url. This is also the same Proxy, because you can only have one authorization callback url. The state contains the url of the neumannssg so the proxy redirects back to Neumannssg client
-4. The neumannssg client tries to exchange to code returned  from the authorization callback for an access token at the access_token_endpoint. This endpoint is our proxy. 
+4. The neumannssg client tries to exchange the code returned from the authorization callback for an access token at the access_token_endpoint. This endpoint is our proxy.
 5. The proxy adds the client secret to the request and passes it along to the Github API.
 6. Github passes the access token to proxy. The proxy checks if the user has access to this neumannssg repository and if so passes Github API response as is to the neumannssg client, otherwise it returns an useful error.
 7. The Nuxt Auth module determines the user is authenticated and calls the Octokit plugin.
@@ -79,21 +79,23 @@ Codemirror is used as a code editor.
 The Auth module with it's octokit plugin returns a file tree of the repository. The filetree is shown in Vuetify treeview component. The items in the treeview are the files in the file tree.
 
 ## Debounce
+
 Debounce limits the rate at which a function can fire.
 
 ## Security
 
 Because of the cloning of repositories and the weird OAuth authentication, NeumannSsg offers some weird security problems.
 
-The client secret is being kept secret. But in theory now every client can use the githubproxy. You gave the repo scope access to the GithubProxy. So if you access a client that uses the GithubProxy it can wreak havoc in *all* your repositories.
+The client secret is being kept secret. But in theory now every client can use the githubproxy. You gave the repo scope access to the GithubProxy. So if you access a client that uses the GithubProxy it can wreak havoc in _all_ your repositories.
 
 That's why the GithubProxy only allows your own repositories to be client with the dynamic allowedOrigins (which is set to your own github account).
 
-If you start your own new NeumannSsg site, it will *always* clone from the original NeumannSsg client. Therefor your client is always as safe as the original client.
+If you start your own new NeumannSsg site, it will _always_ clone from the original NeumannSsg client. Therefor your client is always as safe as the original client.
 
 TODO: Add additional security by looking at file and or folder hashes?
 
 Please come forward with security issues of you find any.
 
 ## Nuxt
+
 Current version used by neumannssg of Nuxt is 2.4.0 with Vuetify 1.5.0
