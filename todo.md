@@ -21,3 +21,4 @@
 - [ ] Add (API) documentation <http://documentation.js.org/> <https://www.hongkiat.com/blog/source-code-comment-styling-tips/> <https://github.com/lightningnetwork/lnd/blob/master/docs/code_contribution_guidelines.md>
 - [ ] Setup CI
 - [ ] I10N
+- [ ] Fix interface below mobile breakpoint
