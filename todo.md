@@ -3,7 +3,7 @@
 - [ ] <https://blog.logrocket.com/how-to-set-up-and-code-nuxt-js-apps-fully-in-typescript/>
 - [x] <https://vuejsdevelopers.com/2019/05/20/7-nuxt-tips-revisited/>
 - [x] <https://medium.com/@gogl.alex/how-to-properly-set-up-eslint-with-prettier-for-vue-or-nuxt-in-vscode-e42532099a9c>
-- [ ] Set up proper testing (unit, integration, etc.)
+- [ ] Set up proper testing (unit, integration, etc.) See this tip on integrating with debug <https://glebbahmutov.com/blog/good-logging/>
 - [ ] Configure metalsmith
 - [ ] (optional) Update client on release of new version
 - [x] Clean up code editor
@@ -17,8 +17,9 @@
 - [ ] (optional) Switch to <https://github.com/isomorphic-git/lightning-fs>
 - [ ] (optional) A simpler interface with a WYSIWYG markdown editor (maybe: <https://nhn.github.io/tui.editor/latest/tutorial-example02-editor-with-horizontal-preview)>
 - [x] Setup proper debugging <https://medium.com/js-dojo/debugging-nuxt-js-with-vs-code-60a1a9e75cf6> and <https://medium.com/@robertoandres24/it-was-necessary-to-add-this-96a5a1501a78>
-- [ ] Logging <https://github.com/webcore-it/nuxt-log>
+- [x] Logging <https://github.com/webcore-it/nuxt-log> (UPDATE: Used debug instead)
 - [ ] Add (API) documentation <http://documentation.js.org/> <https://www.hongkiat.com/blog/source-code-comment-styling-tips/> <https://github.com/lightningnetwork/lnd/blob/master/docs/code_contribution_guidelines.md>
 - [ ] Setup CI
 - [ ] I10N
-- [ ] Fix interface below mobile breakpoint
+- [x] Fix interface below mobile breakpoint
+- [ ] Fix propagating of clicks on mobile, to prevent navigation bar from closing

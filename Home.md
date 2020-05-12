@@ -1,4 +1,4 @@
-Welcome to the neumannssg wiki!
+# Welcome to the neumannssg wiki!
 
 Neumannssg is a static site generator that runs entirely in the browser.
 
@@ -99,3 +99,13 @@ Please come forward with security issues of you find any.
 ## Nuxt
 
 Current version used by neumannssg of Nuxt is 2.4.0 with Vuetify 1.5.0
+
+## Debugging
+
+Neumannssg uses the debug package for producing convenient debugging messages in the console. These messages depend on the DEBUG environment variable being set client side, or a debug variable in the localStorage of the browser. To turn this on in the browser, open the browser console and type in
+
+```JavaScript
+localStorage.debug = '*'
+```
+
+After this, refresh the page. Debugging messages will now be printed to the browser console. For more info check out <https://github.com/visionmedia/debug>
