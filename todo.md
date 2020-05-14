@@ -13,7 +13,7 @@
 - [x] Interface for creating first neumannssg repo (or direct to existent repo) via the oAuth flow
 - [ ] Interface for switching between neumannssg repos and create new ones. (via the access code flow)
 - [ ] Extract templates and components (now all logic is in the default template)
-- [ ] Preview (with base64 encoded images and inline JavaScript and CSS)
+- [x] Preview (with base64 encoded images and inline JavaScript and CSS)
 - [ ] (optional) Switch to <https://github.com/isomorphic-git/lightning-fs>
 - [ ] (optional) A simpler interface with a WYSIWYG markdown editor (maybe: <https://nhn.github.io/tui.editor/latest/tutorial-example02-editor-with-horizontal-preview)>
 - [x] Setup proper debugging <https://medium.com/js-dojo/debugging-nuxt-js-with-vs-code-60a1a9e75cf6> and <https://medium.com/@robertoandres24/it-was-necessary-to-add-this-96a5a1501a78>
@@ -23,3 +23,8 @@
 - [ ] I10N
 - [x] Fix interface below mobile breakpoint
 - [ ] Fix propagating of clicks on mobile, to prevent navigation bar from closing
+- [ ] (optional) Only keep changed files local, proxy unchanged files directly from repository on Github
+- [ ] (optional) Open previews on mobile full screen
+- [ ] Run metalsmith on load (so preview works directly)
+- [ ] Live update of preview
+- [ ] (optional) Make relative links work inside preview
