@@ -28,3 +28,4 @@
 - [ ] Run metalsmith on load (so preview works directly)
 - [ ] Live update of preview
 - [ ] (optional) Make relative links work inside preview
+- [ ] Fix check for [login].github.io in handler
