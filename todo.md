@@ -29,3 +29,5 @@
 - [ ] Live update of preview
 - [ ] (optional) Make relative links work inside preview
 - [ ] Fix check for [login].github.io in handler
+- [ ] Make it possible to upload assets (images); (optional) paste screengrabs
+- [ ] Create initial values for metalsmith.json metadata and other properties after creating a new repo
