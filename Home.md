@@ -10,10 +10,11 @@ Some Vue and Nuxt knowledge is required to understand this repository. Basic Git
 
 I've changed four (if I remember correctly) modules. I've submitted PR's for all my changes. Two PR's aren't merged, so the module should still be the one with my code changes. The Nuxt Auth PR is superseded by another fix, so that should possibly now work. The JStransformer-nunjucks PR was merged, so that one should be ok.
 
-JStransformer: https://github.com/jstransformers/jstransformer/pull/220 (wasn't merged, so it's still changed in the module code base)
-Nuxt Auth module: https://github.com/nuxt-community/auth-module/pull/334 About catching errors during init. Should be fixed by now: https://github.com/nuxt-community/auth-module/pull/234
-JStransformer-nunjucks: https://github.com/jstransformers/jstransformer-nunjucks/pull/34 This one was merged. I think I updated the module.
-Metalsmith Tags: https://github.com/totocaster/metalsmith-tags/pull/57 (isn't merged)
+JStransformer: <https://github.com/jstransformers/jstransformer/pull/220> (wasn't merged, so it's still changed in the module code base)
+Nuxt Auth module: <https://github.com/nuxt-community/auth-module/pull/334> About catching errors during init. Should be fixed by now: https://github.com/nuxt-community/auth-module/pull/234 FIXED!
+JStransformer-nunjucks: https://github.com/jstransformers/jstransformer-nunjucks/pull/34 This one was merged. I think I updated the module. (UPDATE: I didn't update the module, because it was a major version update. on 2020-05-22 I _did_ install the latest version 1.0.0)
+20200527: There was a second change to the nunjucks module, to make it work in Async setting. I'll create a second PR for it.
+Metalsmith Tags: https://github.com/totocaster/metalsmith-tags/pull/57 (isn't merged) ( UPDATE 2020-05-22: Fixed this with a code replacement during webpack build)
 
 I'm not sure whether the above list is extensive.
 
