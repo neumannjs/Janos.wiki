@@ -1,4 +1,4 @@
-# Welcome to the neumannssg wiki!
+# Welcome to the neumannssg wiki
 
 Neumannssg is a static site generator that runs entirely in the browser.
 
@@ -11,26 +11,30 @@ Some Vue and Nuxt knowledge is required to understand this repository. Basic Git
 I've changed four (if I remember correctly) modules. I've submitted PR's for all my changes. Two PR's aren't merged, so the module should still be the one with my code changes. The Nuxt Auth PR is superseded by another fix, so that should possibly now work. The JStransformer-nunjucks PR was merged, so that one should be ok.
 
 JStransformer: <https://github.com/jstransformers/jstransformer/pull/220> (wasn't merged, so it's still changed in the module code base)
-Nuxt Auth module: <https://github.com/nuxt-community/auth-module/pull/334> About catching errors during init. Should be fixed by now: https://github.com/nuxt-community/auth-module/pull/234 FIXED!
-JStransformer-nunjucks: https://github.com/jstransformers/jstransformer-nunjucks/pull/34 This one was merged. I think I updated the module. (UPDATE: I didn't update the module, because it was a major version update. on 2020-05-22 I _did_ install the latest version 1.0.0)
-20200527: There was a second change to the nunjucks module, to make it work in Async setting. I'll create a second PR for it.
-Metalsmith Tags: https://github.com/totocaster/metalsmith-tags/pull/57 (isn't merged) ( UPDATE 2020-05-22: Fixed this with a code replacement during webpack build)
+UPDATE 2020-05-28: I don't think this PR is needed anymore, because jstransformer-nunjucks now implements compileAsync instead of renderAsync. I still think the PR is correct and should be merged though.
 
-I'm not sure whether the above list is extensive.
+Nuxt Auth module: <https://github.com/nuxt-community/auth-module/pull/334> About catching errors during init. Should be fixed by now: <https://github.com/nuxt-community/auth-module/pull/234> FIXED!
+
+JStransformer-nunjucks: <https://github.com/jstransformers/jstransformer-nunjucks/pull/34> This one was merged. I think I updated the module. (UPDATE: I didn't update the module, because it was a major version update. on 2020-05-22 I _did_ install the latest version 1.0.0)
+20200527: There was a second change to the nunjucks module, to make it work in Async setting. I have created a second PR for it: <https://github.com/jstransformers/jstransformer-nunjucks/pull/42> that snowballed into a second PR for the test suite: <https://github.com/jstransformers/test-jstransformer/pull/50>
+
+Metalsmith Tags: <https://github.com/totocaster/metalsmith-tags/pull/57> (isn't merged) ( UPDATE 2020-05-22: Fixed this with a code replacement during webpack build) UPDATE 2020-05-28 I am now contributor on this repo.
+
+I'm not sure whether the above list is extensive. UPDATE 2020-05-28: I think the list above is now extensive.
 
 ## Module replacement during build
 
-Nuxt uses Webpack for its build process. Most of the magic of NeumannSsg happens during this build by means of several NormalModuleReplacementPlugin's. The replaced modules are modules interacting with the File system. Since all files are actually javascript objects, we have made replacements for modules like rimraf to interact with the javascript objects.
+Nuxt uses Webpack for its build process. Most of the magic of NeumannSsg happens during this build by means of several NormalModuleReplacementPlugin's. The replaced modules are modules interacting with the File system. Since all files are actually JavaScript objects, we have made replacements for modules like rimraf to interact with the JavaScript objects.
 
-## What happens during a request?
+## What happens during a request
 
 Nuxt.Js automatically generates the vue-router configuration, based on the Vue files inside the page folder. A request to the root of where neumannssg is hosted will load the route for pages/index.vue.
 
 The Nuxt Auth module is configured as middleware for the router. See nuxt.config.js:
 
-```
+```javascript
 router: {
-  middleware: ['auth']
+  middleware: ["auth"];
 }
 ```
 
@@ -57,7 +61,7 @@ See the code here: githubProxy/handler/index.js
 
 The whole flow now works like this.
 
-1. The Neumannssg client starts the flow by redirecting to the authorization_endpoint (which is https://github.com/login/oauth/authorize) passing the client_id and state.
+1. The Neumannssg client starts the flow by redirecting to the authorization_endpoint (which is <https://github.com/login/oauth/authorize)> passing the client_id and state.
 2. The resource owner (the Github user) logs on and consents.
 3. Github redirects to the authorization callback url. This is also the same Proxy, because you can only have one authorization callback url. The state contains the url of the neumannssg so the proxy redirects back to Neumannssg client
 4. The neumannssg client tries to exchange the code returned from the authorization callback for an access token at the access_token_endpoint. This endpoint is our proxy.

@@ -29,13 +29,18 @@ The above describes how everything is supposed to work, but obviously it doesn't
 Error thrown: 'Invalid result object from transform.' from the normalize method. (which is the final step) It receives a proper object {fn: result, dependencies: []}, but `result.body` is `null` instead of a string containing the result of the rendered template. So why is the body `null`?
 
 NormalizeAsync receives a weird object, whether something with a body was to be expected.
+
+```javascript
 Promise {\_40: 0, \_65: 0, \_55: null, …}
 \_40:0
 \_55:null
 \_65:0
 \_72:null
+```
 
 Template home:
+
+```nunjucks
 {% set body_class = "home" %}
 {% set page_title = name %}
 {% extends "_layout.njk" %}
@@ -46,6 +51,25 @@ Template home:
   {% include "components/_aside.njk" %}
 </main>
 {% endblock %}
+```
 
 Stringified home locals:
-{"version":"0.1","name":"Neumann SSG","description":"A demonstration static site built using Neumann SSG","author":"Gijs van Dam","contact":"https://twitter.com/gijswijs","domain":"http://localhost:3000","rootpath":"/","layout":"home.njk","contents":"<h2>Kijk eens aan, wat een klus was dat!</h2>\n\n<p><a href=\"posts/first-post/\">First post</a></p>\n<p><a href=\"posts/first-post/\">Second post</a></p>\n","mode":"4444","stats":{"mode":100644},"srcUrl":"index.md","path":"","collection":[]}
+
+```json
+{
+  "version": "0.1",
+  "name": "Neumann SSG",
+  "description": "A demonstration static site built using Neumann SSG",
+  "author": "Gijs van Dam",
+  "contact": "https://twitter.com/gijswijs",
+  "domain": "http://localhost:3000",
+  "rootpath": "/",
+  "layout": "home.njk",
+  "contents": "<h2>Kijk eens aan, wat een klus was dat!</h2>\n\n<p><a href=\"posts/first-post/\">First post</a></p>\n<p><a href=\"posts/first-post/\">Second post</a></p>\n",
+  "mode": "4444",
+  "stats": { "mode": 100644 },
+  "srcUrl": "index.md",
+  "path": "",
+  "collection": []
+}
+```
