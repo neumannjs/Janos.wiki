@@ -4,14 +4,14 @@
 - [x] <https://vuejsdevelopers.com/2019/05/20/7-nuxt-tips-revisited/>
 - [x] <https://medium.com/@gogl.alex/how-to-properly-set-up-eslint-with-prettier-for-vue-or-nuxt-in-vscode-e42532099a9c>
 - [ ] Set up proper testing (unit, integration, etc.) See this tip on integrating with debug <https://glebbahmutov.com/blog/good-logging/>
-- [ ] Configure metalsmith
+- [x] Configure metalsmith
 - [ ] (optional) Update client on release of new version
 - [x] Clean up code editor
 - [x] Look at <https://codesandbox.io/> it has an interesting interface
 - [x] Integrate GitHub flow (create tree, commit and push) with nice interface
-- [ ] Choose template from template repository
+- [x] Choose template from template repository
 - [x] Interface for creating first neumannssg repo (or direct to existent repo) via the oAuth flow
-- [ ] Interface for switching between neumannssg repos and create new ones. (via the access code flow)
+- [x] Interface for switching between neumannssg repos and create new ones. (via the access code flow)
 - [ ] Extract templates and components (now all logic is in the default template)
 - [x] Preview (with base64 encoded images and inline JavaScript and CSS)
 - [ ] (optional) Switch to <https://github.com/isomorphic-git/lightning-fs>
@@ -29,7 +29,7 @@
 - [ ] Live update of preview
 - [ ] (optional) Make relative links work inside preview
 - [ ] Fix check for [login].github.io in handler
-- [ ] Make it possible to upload assets (images); (optional) paste screengrabs
+- [x] Make it possible to upload assets (images); (optional) paste screengrabs
 - [ ] Create initial values for metalsmith.json metadata and other properties after creating a new repo
 - [ ] Themes: <https://github.com/bironthemes/biron-ghost-theme> and <https://github.com/nielsenramon/chalk>
 - [ ] Switch to <https://github.com/alexnewmannn/metalsmith-inline-source> This is a wrapper for <https://github.com/popeindustries/inline-source> which supports alternative fs implementations.
