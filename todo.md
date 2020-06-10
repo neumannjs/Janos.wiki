@@ -33,3 +33,4 @@
 - [ ] Create initial values for metalsmith.json metadata and other properties after creating a new repo
 - [ ] Themes: <https://github.com/bironthemes/biron-ghost-theme> and <https://github.com/nielsenramon/chalk>
 - [ ] Switch to <https://github.com/alexnewmannn/metalsmith-inline-source> This is a wrapper for <https://github.com/popeindustries/inline-source> which supports alternative fs implementations.
+- [ ] Make open files stateful (with a vuex store) and linked to fileContents
