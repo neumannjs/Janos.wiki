@@ -25,12 +25,10 @@
 - [ ] Fix propagating of clicks on mobile, to prevent navigation bar from closing
 - [ ] (optional) Only keep changed files local, proxy unchanged files directly from repository on Github
 - [ ] (optional) Open previews on mobile full screen
-- [ ] Run metalsmith on load (so preview works directly)
-- [ ] Live update of preview
+- [x] Live update of preview
 - [ ] (optional) Make relative links work inside preview
-- [ ] Fix check for [login].github.io in handler
 - [x] Make it possible to upload assets (images); (optional) paste screengrabs
 - [ ] Create initial values for metalsmith.json metadata and other properties after creating a new repo
 - [ ] Themes: <https://github.com/bironthemes/biron-ghost-theme> and <https://github.com/nielsenramon/chalk>
 - [ ] Switch to <https://github.com/alexnewmannn/metalsmith-inline-source> This is a wrapper for <https://github.com/popeindustries/inline-source> which supports alternative fs implementations.
-- [ ] Make open files stateful (with a vuex store) and linked to fileContents
+- [x] Make open files stateful (with a vuex store) and linked to fileContents
