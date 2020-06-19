@@ -36,3 +36,4 @@
 - [ ] Make PR for nuxt/auth oauth2.js `normalizePath(this.$auth.ctx.route.matched[0].path)`
 - [x] After running a dev MS build and then a prod MS build, the commit fails with mismatching SHA's. Fix this.
 - [ ] (optional) Liquid (Jekyll templating language) support? <https://github.com/jstransformers/jstransformer-liquid>
+- [ ] Why does the inline-source plugin work? It finds css and js files in the metalsmith files object that shouldn't be there.
