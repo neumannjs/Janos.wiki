@@ -29,9 +29,10 @@
 - [ ] (optional) Make relative links work inside preview
 - [x] Make it possible to upload assets (images); (optional) paste screengrabs
 - [ ] Create initial values for metalsmith.json metadata and other properties after creating a new repo
-- [ ] Themes: <https://github.com/bironthemes/biron-ghost-theme> and <https://github.com/nielsenramon/chalk>
+- [ ] Themes: <https://github.com/bironthemes/biron-ghost-theme> and <https://github.com/nielsenramon/chalk> and <https://github.com/spacenomads/Asteroids>
 - [ ] Switch to <https://github.com/alexnewmannn/metalsmith-inline-source> This is a wrapper for <https://github.com/popeindustries/inline-source> which supports alternative fs implementations.
 - [x] Make open files stateful (with a vuex store) and linked to fileContents
 - [x] Fix replacement of /nuxt in build
 - [ ] Make PR for nuxt/auth oauth2.js `normalizePath(this.$auth.ctx.route.matched[0].path)`
-- [ ] After running a dev MS build and then a prod MS build, the commit fails with mismatching SHA's. Fix this.
+- [x] After running a dev MS build and then a prod MS build, the commit fails with mismatching SHA's. Fix this.
+- [ ] (optional) Liquid (Jekyll templating language) support? <https://github.com/jstransformers/jstransformer-liquid>
