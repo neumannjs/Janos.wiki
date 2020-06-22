@@ -36,4 +36,11 @@
 - [ ] Make PR for nuxt/auth oauth2.js `normalizePath(this.$auth.ctx.route.matched[0].path)`
 - [x] After running a dev MS build and then a prod MS build, the commit fails with mismatching SHA's. Fix this.
 - [ ] (optional) Liquid (Jekyll templating language) support? <https://github.com/jstransformers/jstransformer-liquid>
-- [ ] Why does the inline-source plugin work? It finds css and js files in the metalsmith files object that shouldn't be there.
+- [ ] Use discover-helpers <https://github.com/timdp/metalsmith-discover-helpers> and discover-partials <https://github.com/timdp/metalsmith-discover-partials> for registering. Find/create something similar for nunjucks filters. (The getSource loader should probabaly be a replace function, like how the partials are currently handled)
+- [ ] (optional) <https://github.com/arccoza/metalsmith-favicons>
+- [ ] Use the IF plugin <https://github.com/deltamualpha/metalsmith-if> instead of the using the dev-property in the metalsmith store.
+- [ ] (optional) Use Lunr <https://github.com/CMClay/metalsmith-lunr>
+- [ ] (optional) Check if this plugin offers better features than the current rootpath detection <https://github.com/radiovisual/metalsmith-rootpath>
+- [ ] Create a plugin for related posts (based on tags, where author can be a tag as well, using a separate metadataKey)
+- [ ] Use a branching workflow. Source, development, and staging branch. The source-branch only holds the source files (posts, \_layouts, ). The staging-branch is where the Metalsmith dev builds are stored. The staging-branch is where the Metalsmith productions builds are stored. Publishing is merging of the latest staging build into the master branch. The master branch holds the Jonas client, but you never see those files, because you never see the master branch in the client.
+- [ ] Finish Biron theme: Tag pages, images (in a new assets folder under \_src?), navigation for "virtual" pages like Home and Archive.
