@@ -43,4 +43,5 @@
 - [ ] (optional) Check if this plugin offers better features than the current rootpath detection <https://github.com/radiovisual/metalsmith-rootpath>
 - [ ] Create a plugin for related posts (based on tags, where author can be a tag as well, using a separate metadataKey)
 - [ ] Use a branching workflow. Source, development, and staging branch. The source-branch only holds the source files (posts, \_layouts, ). The staging-branch is where the Metalsmith dev builds are stored. The staging-branch is where the Metalsmith productions builds are stored. Publishing is merging of the latest staging build into the master branch. The master branch holds the Jonas client, but you never see those files, because you never see the master branch in the client.
-- [ ] Finish Biron theme: Tag pages, images (in a new assets folder under \_src?), navigation for "virtual" pages like Home and Archive.
+- [x] Finish Biron theme: Tag pages, images (in a new assets folder under \_src?), navigation for "virtual" pages like Home and Archive, Normal page.
+- [ ] Show status of Github Page build
