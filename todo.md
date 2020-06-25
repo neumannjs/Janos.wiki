@@ -45,3 +45,4 @@
 - [ ] Use a branching workflow. Source, development, and staging branch. The source-branch only holds the source files (posts, \_layouts, ). The staging-branch is where the Metalsmith dev builds are stored. The staging-branch is where the Metalsmith productions builds are stored. Publishing is merging of the latest staging build into the master branch. The master branch holds the Jonas client, but you never see those files, because you never see the master branch in the client.
 - [x] Finish Biron theme: Tag pages, images (in a new assets folder under \_src?), navigation for "virtual" pages like Home and Archive, Normal page.
 - [ ] Show status of Github Page build
+- [ ] Create Metalsmith plugin for calculating reading time
