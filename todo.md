@@ -19,7 +19,7 @@
 - [x] Setup proper debugging <https://medium.com/js-dojo/debugging-nuxt-js-with-vs-code-60a1a9e75cf6> and <https://medium.com/@robertoandres24/it-was-necessary-to-add-this-96a5a1501a78>
 - [x] Logging <https://github.com/webcore-it/nuxt-log> (UPDATE: Used debug instead)
 - [ ] Add (API) documentation <http://documentation.js.org/> <https://www.hongkiat.com/blog/source-code-comment-styling-tips/> <https://github.com/lightningnetwork/lnd/blob/master/docs/code_contribution_guidelines.md>
-- [ ] Setup CI
+- [ ] Setup CI (only thing to do still is the Github action that copies the files from the Webpack build to the Janos repo)
 - [ ] I10N
 - [x] Fix interface below mobile breakpoint
 - [ ] Fix propagating of clicks on mobile, to prevent navigation bar from closing
@@ -41,8 +41,13 @@
 - [ ] Use the IF plugin <https://github.com/deltamualpha/metalsmith-if> instead of the using the dev-property in the metalsmith store.
 - [ ] (optional) Use Lunr <https://github.com/CMClay/metalsmith-lunr>
 - [ ] (optional) Check if this plugin offers better features than the current rootpath detection <https://github.com/radiovisual/metalsmith-rootpath>
-- [ ] Create a plugin for related posts (based on tags, where author can be a tag as well, using a separate metadataKey)
+- [ ] Create a plugin for related posts (based on tags, where author can be a tag as well using a separate metadataKey, maybe even mix it with posts from other (Janos) sites based on rss)
 - [ ] Use a branching workflow. Source, development, and staging branch. The source-branch only holds the source files (posts, \_layouts, ). The staging-branch is where the Metalsmith dev builds are stored. The staging-branch is where the Metalsmith productions builds are stored. Publishing is merging of the latest staging build into the master branch. The master branch holds the Jonas client, but you never see those files, because you never see the master branch in the client.
 - [x] Finish Biron theme: Tag pages, images (in a new assets folder under \_src?), navigation for "virtual" pages like Home and Archive, Normal page.
 - [ ] Show status of Github Page build
 - [ ] Create Metalsmith plugin for calculating reading time
+- [ ] Create a standard for (yaml) properties of the site metadata, posts, tags, nav (see the todo 'Add properties to tags')
+- [ ] Fix different tags object in post vs metadata
+- [ ] Add properties to tags (with md files?) like description, feature_image, etc.
+- [ ] (optional) Create a tags (or topics) page with an overview of all the tags.
+- [ ] After switching to new branching workflow: Find a trick to preview staging builds.
