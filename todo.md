@@ -1,53 +1,54 @@
 # To-dos
 
-- [ ] <https://blog.logrocket.com/how-to-set-up-and-code-nuxt-js-apps-fully-in-typescript/>
-- [x] <https://vuejsdevelopers.com/2019/05/20/7-nuxt-tips-revisited/>
-- [x] <https://medium.com/@gogl.alex/how-to-properly-set-up-eslint-with-prettier-for-vue-or-nuxt-in-vscode-e42532099a9c>
-- [ ] Set up proper testing (unit, integration, etc.) See this tip on integrating with debug <https://glebbahmutov.com/blog/good-logging/>
-- [x] Configure metalsmith
-- [ ] (optional) Update client on release of new version
-- [x] Clean up code editor
-- [x] Look at <https://codesandbox.io/> it has an interesting interface
-- [x] Integrate GitHub flow (create tree, commit and push) with nice interface
-- [x] Choose template from template repository
-- [x] Interface for creating first neumannssg repo (or direct to existent repo) via the oAuth flow
-- [x] Interface for switching between neumannssg repos and create new ones. (via the access code flow)
-- [ ] Extract templates and components (now all logic is in the default template)
-- [x] Preview (with base64 encoded images and inline JavaScript and CSS)
-- [ ] (optional) Switch to <https://github.com/isomorphic-git/lightning-fs>
-- [ ] (optional) A simpler interface with a WYSIWYG markdown editor (maybe: <https://nhn.github.io/tui.editor/latest/tutorial-example02-editor-with-horizontal-preview)>
-- [x] Setup proper debugging <https://medium.com/js-dojo/debugging-nuxt-js-with-vs-code-60a1a9e75cf6> and <https://medium.com/@robertoandres24/it-was-necessary-to-add-this-96a5a1501a78>
-- [x] Logging <https://github.com/webcore-it/nuxt-log> (UPDATE: Used debug instead)
 - [ ] Add (API) documentation <http://documentation.js.org/> <https://www.hongkiat.com/blog/source-code-comment-styling-tips/> <https://github.com/lightningnetwork/lnd/blob/master/docs/code_contribution_guidelines.md>
-- [ ] Setup CI (only thing to do still is the Github action that copies the files from the Webpack build to the Janos repo)
-- [ ] I10N
-- [x] Fix interface below mobile breakpoint
+- [ ] Add properties to tags (with md files?) like description, feature_image, etc.
+- [ ] Create a plugin for related posts (based on tags, where author can be a tag as well using a separate metadataKey, maybe even mix it with posts from other (Janos) sites based on rss)
+- [ ] Create a standard for (yaml) properties of the site metadata, posts, tags, nav (see the todo 'Add properties to tags')
+- [ ] Create initial values for metalsmith.json metadata and other properties after creating a new repo
+- [ ] Create Metalsmith plugin for calculating reading time
+- [ ] Extract templates and components (now all logic is in the default template)
+- [ ] Find a trick to preview staging builds.
+- [ ] Fix different tags object in post vs metadata
 - [ ] Fix propagating of clicks on mobile, to prevent navigation bar from closing
+- [ ] I10N
+- [ ] Improve UI branching workflow.
+- [ ] Make PR for nuxt/auth oauth2.js `normalizePath(this.$auth.ctx.route.matched[0].path)`
+- [ ] Set up proper testing (unit, integration, etc.) See this tip on integrating with debug <https://glebbahmutov.com/blog/good-logging/>
+- [ ] Setup CI (only thing to do still is the Github action that copies the files from the Webpack build to the Janos repo)
+- [ ] Show status of Github Page build
+- [ ] Switch to <https://github.com/alexnewmannn/metalsmith-inline-source> This is a wrapper for <https://github.com/popeindustries/inline-source> which supports alternative fs implementations.
+- [ ] Themes: ~~<https://github.com/bironthemes/biron-ghost-theme> and <https://github.com/nielsenramon/chalk> and~~ <https://github.com/spacenomads/Asteroids>
+- [ ] Use discover-helpers <https://github.com/timdp/metalsmith-discover-helpers> and discover-partials <https://github.com/timdp/metalsmith-discover-partials> for registering. Find/create something similar for nunjucks filters. (The getSource loader should probabaly be a replace function, like how the partials are currently handled)
+- [ ] Use the IF plugin <https://github.com/deltamualpha/metalsmith-if> instead of the using the dev-property in the metalsmith store.
+- [ ] (optional) <https://github.com/arccoza/metalsmith-favicons>
+- [ ] (optional) A simpler interface with a WYSIWYG markdown editor (maybe: <https://nhn.github.io/tui.editor/latest/tutorial-example02-editor-with-horizontal-preview)>
+- [ ] (optional) Check if this plugin offers better features than the current rootpath detection <https://github.com/radiovisual/metalsmith-rootpath>
+- [ ] (optional) Create a tags (or topics) page with an overview of all the tags.
+- [ ] (optional) Liquid (Jekyll templating language) support? <https://github.com/jstransformers/jstransformer-liquid>
+- [ ] (optional) Make relative links work inside preview
 - [ ] (optional) Only keep changed files local, proxy unchanged files directly from repository on Github
 - [ ] (optional) Open previews on mobile full screen
-- [x] Live update of preview
-- [ ] (optional) Make relative links work inside preview
-- [x] Make it possible to upload assets (images); (optional) paste screengrabs
-- [ ] Create initial values for metalsmith.json metadata and other properties after creating a new repo
-- [ ] Themes: <https://github.com/bironthemes/biron-ghost-theme> and <https://github.com/nielsenramon/chalk> and <https://github.com/spacenomads/Asteroids>
-- [ ] Switch to <https://github.com/alexnewmannn/metalsmith-inline-source> This is a wrapper for <https://github.com/popeindustries/inline-source> which supports alternative fs implementations.
-- [x] Make open files stateful (with a vuex store) and linked to fileContents
-- [x] Fix replacement of /nuxt in build
-- [ ] Make PR for nuxt/auth oauth2.js `normalizePath(this.$auth.ctx.route.matched[0].path)`
-- [x] After running a dev MS build and then a prod MS build, the commit fails with mismatching SHA's. Fix this.
-- [ ] (optional) Liquid (Jekyll templating language) support? <https://github.com/jstransformers/jstransformer-liquid>
-- [ ] Use discover-helpers <https://github.com/timdp/metalsmith-discover-helpers> and discover-partials <https://github.com/timdp/metalsmith-discover-partials> for registering. Find/create something similar for nunjucks filters. (The getSource loader should probabaly be a replace function, like how the partials are currently handled)
-- [ ] (optional) <https://github.com/arccoza/metalsmith-favicons>
-- [ ] Use the IF plugin <https://github.com/deltamualpha/metalsmith-if> instead of the using the dev-property in the metalsmith store.
+- [ ] (optional) Switch to <https://github.com/isomorphic-git/lightning-fs>
+- [ ] (optional) Update client on release of new version
 - [ ] (optional) Use Lunr <https://github.com/CMClay/metalsmith-lunr>
-- [ ] (optional) Check if this plugin offers better features than the current rootpath detection <https://github.com/radiovisual/metalsmith-rootpath>
-- [ ] Create a plugin for related posts (based on tags, where author can be a tag as well using a separate metadataKey, maybe even mix it with posts from other (Janos) sites based on rss)
-- [ ] Use a branching workflow. Source, development, and staging branch. The source-branch only holds the source files (posts, \_layouts, ). The staging-branch is where the Metalsmith dev builds are stored. The staging-branch is where the Metalsmith productions builds are stored. Publishing is merging of the latest staging build into the master branch. The master branch holds the Jonas client, but you never see those files, because you never see the master branch in the client.
+- [ ] (optional) Switch to TypeScript <https://blog.logrocket.com/how-to-set-up-and-code-nuxt-js-apps-fully-in-typescript/>
+- [x] <https://medium.com/@gogl.alex/how-to-properly-set-up-eslint-with-prettier-for-vue-or-nuxt-in-vscode-e42532099a9c>
+- [x] <https://vuejsdevelopers.com/2019/05/20/7-nuxt-tips-revisited/>
+- [x] After running a dev MS build and then a prod MS build, the commit fails with mismatching SHA's. Fix this.
+- [x] Choose template from template repository
+- [x] Clean up code editor
+- [x] Configure metalsmith
 - [x] Finish Biron theme: Tag pages, images (in a new assets folder under \_src?), navigation for "virtual" pages like Home and Archive, Normal page.
-- [ ] Show status of Github Page build
-- [ ] Create Metalsmith plugin for calculating reading time
-- [ ] Create a standard for (yaml) properties of the site metadata, posts, tags, nav (see the todo 'Add properties to tags')
-- [ ] Fix different tags object in post vs metadata
-- [ ] Add properties to tags (with md files?) like description, feature_image, etc.
-- [ ] (optional) Create a tags (or topics) page with an overview of all the tags.
-- [ ] After switching to new branching workflow: Find a trick to preview staging builds.
+- [x] Fix interface below mobile breakpoint
+- [x] Fix replacement of /nuxt in build
+- [x] Integrate GitHub flow (create tree, commit and push) with nice interface
+- [x] Interface for creating first neumannssg repo (or direct to existent repo) via the oAuth flow
+- [x] Interface for switching between neumannssg repos and create new ones. (via the access code flow)
+- [x] Live update of preview
+- [x] Logging <https://github.com/webcore-it/nuxt-log> (UPDATE: Used debug instead)
+- [x] Look at <https://codesandbox.io/> it has an interesting interface
+- [x] Make it possible to upload assets (images); (optional) paste screengrabs
+- [x] Make open files stateful (with a vuex store) and linked to fileContents
+- [x] Preview (with base64 encoded images and inline JavaScript and CSS)
+- [x] Setup proper debugging <https://medium.com/js-dojo/debugging-nuxt-js-with-vs-code-60a1a9e75cf6> and <https://medium.com/@robertoandres24/it-was-necessary-to-add-this-96a5a1501a78>
+- [x] Use a branching workflow. Source, development, and staging branch. The source-branch only holds the source files (posts, \_layouts, ). The staging-branch is where the Metalsmith dev builds are stored. The staging-branch is where the Metalsmith productions builds are stored. Publishing is merging of the latest staging build into the master branch. The master branch holds the Jonas client, but you never see those files, because you never see the master branch in the client.
