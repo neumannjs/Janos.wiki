@@ -1,5 +1,6 @@
 # To-dos
 
+- [ ] Github Bug? If you commit right before switching branches, and you switch back (fast) to the old branch, the old branch now returns the state from before the commit. Probably Github didn't parse the commit yet? Not sure how to fix this, also not 100% sure that it is because of a local caching issue.
 - [ ] Add (API) documentation <http://documentation.js.org/> <https://www.hongkiat.com/blog/source-code-comment-styling-tips/> <https://github.com/lightningnetwork/lnd/blob/master/docs/code_contribution_guidelines.md>
 - [ ] Add properties to tags (with md files?) like description, feature_image, etc.
 - [ ] Create a plugin for related posts (based on tags, where author can be a tag as well using a separate metadataKey, maybe even mix it with posts from other (Janos) sites based on rss)
@@ -11,7 +12,7 @@
 - [ ] Fix different tags object in post vs metadata
 - [ ] Fix propagating of clicks on mobile, to prevent navigation bar from closing
 - [ ] I10N
-- [ ] Improve UI branching workflow. (Steps of workflow: edit content, commit content to source branch, merge changes into dev,staging or master, run metalsmith, commit changed files to dev, staging or master. I think this should be two steps in UI. Step 1 Edit content. Step 2 run metalmith and do all the other stuff automatically. You can choose for which branch you want to run metalsmith. If you have unsaved changes to content, Janos asks for a commit message, and commits to source.)
+- [ ] Improve UI branching workflow. (Steps of workflow: edit content, commit content to source branch, merge changes into dev,staging or master, run metalsmith, commit changed files to dev, staging or master. I think this should be two steps in UI. Step 1 Edit content. Step 2 run metalsmith and do all the other stuff automatically. You can choose for which branch you want to run metalsmith. If you have unsaved changes to content, Janos asks for a commit message, and commits to source.)
 - [ ] Make PR for nuxt/auth oauth2.js `normalizePath(this.$auth.ctx.route.matched[0].path)`
 - [ ] Set up proper testing (unit, integration, etc.) See this tip on integrating with debug <https://glebbahmutov.com/blog/good-logging/>
 - [ ] Setup CI (only thing to do still is the Github action that copies the files from the Webpack build to the Janos repo)
