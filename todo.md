@@ -10,7 +10,7 @@
 - [ ] Extract templates and components (now all logic is in the default template)
 - [ ] Find a trick to preview staging builds.
 - [ ] Fix different tags object in post vs metadata
-- [ ] Fix propagating of clicks on mobile, to prevent navigation bar from closing
+- [x] Fix propagating of clicks on mobile, to prevent navigation bar from closing
 - [ ] I10N
 - [x] Improve UI branching workflow.
 - [ ] Make PR for nuxt/auth oauth2.js `normalizePath(this.$auth.ctx.route.matched[0].path)`
