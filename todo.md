@@ -33,6 +33,7 @@
 - [ ] (optional) Update client on release of new version
 - [ ] (optional) Use Lunr <https://github.com/CMClay/metalsmith-lunr>
 - [ ] (optional) Switch to TypeScript <https://blog.logrocket.com/how-to-set-up-and-code-nuxt-js-apps-fully-in-typescript/>
+- [ ] (optional) Use a Github App, instead of githubProxy. (inspired by utterances) <https://docs.github.com/en/free-pro-team@latest/developers/apps/identifying-and-authorizing-users-for-github-apps>
 - [x] <https://medium.com/@gogl.alex/how-to-properly-set-up-eslint-with-prettier-for-vue-or-nuxt-in-vscode-e42532099a9c>
 - [x] <https://vuejsdevelopers.com/2019/05/20/7-nuxt-tips-revisited/>
 - [x] After running a dev MS build and then a prod MS build, the commit fails with mismatching SHA's. Fix this.
@@ -53,3 +54,27 @@
 - [x] Preview (with base64 encoded images and inline JavaScript and CSS)
 - [x] Setup proper debugging <https://medium.com/js-dojo/debugging-nuxt-js-with-vs-code-60a1a9e75cf6> and <https://medium.com/@robertoandres24/it-was-necessary-to-add-this-96a5a1501a78>
 - [x] Use a branching workflow. Source, development, and staging branch. The source-branch only holds the source files (posts, \_layouts, ). The staging-branch is where the Metalsmith dev builds are stored. The staging-branch is where the Metalsmith productions builds are stored. Publishing is merging of the latest staging build into the master branch. The master branch holds the Jonas client, but you never see those files, because you never see the master branch in the client.
+
+## Todo's Miksa template
+
+- [x] Underlining headers thinner
+- [ ] Paging on the homepage
+- [x] Footer
+- [ ] Blockquotes styling
+- [x] Code styling with highlight.js
+- [ ] buttons and form styling
+- [ ] Table styling
+- [ ] Image sizing (see biron theme)
+- [ ] Enlarge images on click
+- [ ] Image captions
+- [ ] Video embeds (see biron theme)
+- [x] Math
+- [ ] Comments via github with https://utteranc.es/
+- [ ] Featured articles
+- [ ] Copy link to clipboard, with location, note and/or highlight (see: https://wicg.github.io/scroll-to-text-fragment/)
+- [ ] Time to read post indicator
+- [ ] 404 page
+- [ ] Retina support https://imulus.github.io/retinajs/
+- [ ] Emoji support
+- [ ] Build MathJax with Webpack (<https://docs.mathjax.org/en/latest/web/webpack.html>). Use a boolean property in posts to load MathJax.
+- [ ] Related posts
