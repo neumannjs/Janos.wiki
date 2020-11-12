@@ -1,6 +1,6 @@
-# Welcome to the neumannssg wiki
+# Welcome to the Janos wiki
 
-Neumannssg is a static site generator that runs entirely in the browser.
+Janos is a static site generator that runs entirely in the browser.
 
 It uses Vue, Nuxt, Octokit and Metalsmith.
 
@@ -24,11 +24,11 @@ I'm not sure whether the above list is extensive. UPDATE 2020-05-28: I think the
 
 ## Module replacement during build
 
-Nuxt uses Webpack for its build process. Most of the magic of NeumannSsg happens during this build by means of several NormalModuleReplacementPlugin's. The replaced modules are modules interacting with the File system. Since all files are actually JavaScript objects, we have made replacements for modules like rimraf to interact with the JavaScript objects.
+Nuxt uses Webpack for its build process. Most of the magic of Janos happens during this build by means of several NormalModuleReplacementPlugin's. The replaced modules are modules interacting with the File system. Since all files are actually JavaScript objects, we have made replacements for modules like rimraf to interact with the JavaScript objects.
 
 ## What happens during a request
 
-Nuxt.Js automatically generates the vue-router configuration, based on the Vue files inside the page folder. A request to the root of where neumannssg is hosted will load the route for pages/index.vue.
+Nuxt.Js automatically generates the vue-router configuration, based on the Vue files inside the page folder. A request to the root of where Janos is hosted will load the route for pages/index.vue.
 
 The Nuxt Auth module is configured as middleware for the router. See nuxt.config.js:
 
@@ -50,35 +50,35 @@ If you are not logged in, you are redirected to the login route page/login.vue. 
 
 The Auth module is configured for Oauth2 flow, to handle the Oauth2 flow with Github. But Github doesn't support the `Implicit Grant` flow. The `Implict Grant` flow is a simplified Oauth2 flow where the access token is returned immediately without an extra authorizing code exchange step. Github is right in not supporting it. At some point Github should start supporting PKCE, so that we can have a solution that is completely client based, but for now we work with a workaround.
 
-Because the exchange of the authorizing code requires the client secret, and you can not store that client secret in the neumannssg spa, we have to work with something of a server side app that keeps the client secret.
+Because the exchange of the authorizing code requires the client secret, and you can not store that client secret in the Janos spa, we have to work with something of a server side app that keeps the client secret.
 
-We used an Azure function that acts as a proxy between the neumannssg spa and Github. It receives the client request and sends it to Github together with the secret code. It was this article that brought me on the path to this solution: <https://www.kmaschta.me/blog/2017/03/04/github-oauth-authentication-without-server/>
-That articles secures everything by working with allowedOrigins, but the whole point of neumannssg is that everybody with a Github account can host their own site, using neumannssg. That's why it uses a dynamic approach to allowedOrigins:
+We used an Azure function that acts as a proxy between the Janos spa and Github. It receives the client request and sends it to Github together with the secret code. It was this article that brought me on the path to this solution: <https://www.kmaschta.me/blog/2017/03/04/github-oauth-authentication-without-server/>
+That articles secures everything by working with allowedOrigins, but the whole point of Janos is that everybody with a Github account can host their own site, using Janos. That's why it uses a dynamic approach to allowedOrigins:
 
-The handler does a call to the Github API using the access token it just obtained to obtain the Github user name of the authorized user. With that username it adds [username] + '.github.io' to the allowedOrigins. If the user doesn't have access to the repository that from which the request originated, it returns an error, with a list of links to neumannssg sites that could be found in the repositories of the authenticated user.
+The handler does a call to the Github API using the access token it just obtained to obtain the Github user name of the authorized user. With that username it adds [username] + '.github.io' to the allowedOrigins. If the user doesn't have access to the repository that from which the request originated, it returns an error, with a list of links to Janos sites that could be found in the repositories of the authenticated user.
 
 See the code here: githubProxy/handler/index.js
 
 The whole flow now works like this.
 
-1. The Neumannssg client starts the flow by redirecting to the authorization_endpoint (which is <https://github.com/login/oauth/authorize)> passing the client_id and state.
+1. The Janos client starts the flow by redirecting to the authorization_endpoint (which is <https://github.com/login/oauth/authorize)> passing the client_id and state.
 2. The resource owner (the Github user) logs on and consents.
-3. Github redirects to the authorization callback url. This is also the same Proxy, because you can only have one authorization callback url. The state contains the url of the neumannssg so the proxy redirects back to Neumannssg client
-4. The neumannssg client tries to exchange the code returned from the authorization callback for an access token at the access_token_endpoint. This endpoint is our proxy.
+3. Github redirects to the authorization callback url. This is also the same Proxy, because you can only have one authorization callback url. The state contains the url of the Janos so the proxy redirects back to Janos client
+4. The Janos client tries to exchange the code returned from the authorization callback for an access token at the access_token_endpoint. This endpoint is our proxy.
 5. The proxy adds the client secret to the request and passes it along to the Github API.
-6. Github passes the access token to proxy. The proxy checks if the user has access to this neumannssg repository and if so passes Github API response as is to the neumannssg client, otherwise it returns an useful error.
+6. Github passes the access token to proxy. The proxy checks if the user has access to this Janos repository and if so passes Github API response as is to the Janos client, otherwise it returns an useful error.
 7. The Nuxt Auth module determines the user is authenticated and calls the Octokit plugin.
 8. The plugin creates an Octokit plugin with the Github access token, and injects itself into the Vue context and the Vue instance by using a combined inject (see: <https://nuxtjs.org/guide/plugins/#inject-in-root-amp-context>). The plugin then uses the Vue store to dispatch three actions in a row: getRepo, getTreeSha, getFileTree
 
-If in step 6 the proxy detects that the user doesn't have access to this client (meaning that the client runs under an url that isn't in allowedOrigins), the proxy does the following. It searches for repositories owned by the user having the `neumannssg` topic. If this returns results, those repo's are returned in an error response. The client will handle this error gracefully by offering links to those repositories. If there are no repositories with the `neumannssg` topic, the proxy will check whether [username].github.io is still available as a repository name. If so, it will return this information in an error response. The client handles this information by offering to create a neumannssg repository for the user. If [username].github.io it will suggest to use that name, otherwise the user is required to enter a name. The client now starts again with the oAuth flow, but the access_token_endpoint now has an extra query parameter: reponame. This parameter contains the name for the new repository. In this second oAuth flow, the proxy will create a new repository with that name, and the `neumannssg` topic. It will now return that repository in an error message, so that the client can redirect to it.
+If in step 6 the proxy detects that the user doesn't have access to this client (meaning that the client runs under an url that isn't in allowedOrigins), the proxy does the following. It searches for repositories owned by the user having the `Janos` topic. If this returns results, those repo's are returned in an error response. The client will handle this error gracefully by offering links to those repositories. If there are no repositories with the `Janos` topic, the proxy will check whether [username].github.io is still available as a repository name. If so, it will return this information in an error response. The client handles this information by offering to create a Janos repository for the user. If [username].github.io it will suggest to use that name, otherwise the user is required to enter a name. The client now starts again with the oAuth flow, but the access_token_endpoint now has an extra query parameter: reponame. This parameter contains the name for the new repository. In this second oAuth flow, the proxy will create a new repository with that name, and the `Janos` topic. It will now return that repository in an error message, so that the client can redirect to it.
 
 The OAuth Github settings are configured in the [NeumannJs organizational settings](https://github.com/organizations/neumannjs/settings/applications/665218)
 
-## NeumannSsg Interface
+## Janos Interface
 
 For reasons that I can't remember all logic is inside the default layout `layouts/default.vue`.
 
-neumannssg use Vuetify for as its design framework.
+Janos use Vuetify for as its design framework.
 Codemirror is used as a code editor.
 
 The Auth module with it's octokit plugin returns a file tree of the repository. The filetree is shown in Vuetify treeview component. The items in the treeview are the files in the file tree.
@@ -89,13 +89,13 @@ Debounce limits the rate at which a function can fire.
 
 ## Security
 
-Because of the cloning of repositories and the weird OAuth authentication, NeumannSsg offers some weird security problems.
+Because of the cloning of repositories and the weird OAuth authentication, Janos offers some weird security problems.
 
 The client secret is being kept secret. But in theory now every client can use the githubproxy. You gave the repo scope access to the GithubProxy. So if you access a client that uses the GithubProxy it can wreak havoc in _all_ your repositories.
 
 That's why the GithubProxy only allows your own repositories to be client with the dynamic allowedOrigins (which is set to your own github account).
 
-If you start your own new NeumannSsg site, it will _always_ clone from the original NeumannSsg client. Therefor your client is always as safe as the original client.
+If you start your own new Janos site, it will _always_ clone from the original Janos client. Therefor your client is always as safe as the original client.
 
 TODO: Add additional security by looking at file and or folder hashes?
 
@@ -103,11 +103,11 @@ Please come forward with security issues of you find any.
 
 ## Nuxt
 
-Current version used by neumannssg of Nuxt is 2.4.0 with Vuetify 1.5.0
+Current version used by Janos of Nuxt is 2.4.0 with Vuetify 1.5.0
 
 ## Debugging
 
-Neumannssg uses the debug package for producing convenient debugging messages in the console. These messages depend on the DEBUG environment variable being set client side, or a debug variable in the localStorage of the browser. To turn this on in the browser, open the browser console and type in
+Janos uses the debug package for producing convenient debugging messages in the console. These messages depend on the DEBUG environment variable being set client side, or a debug variable in the localStorage of the browser. To turn this on in the browser, open the browser console and type in
 
 ```JavaScript
 localStorage.debug = '*'

@@ -44,8 +44,8 @@
 - [x] Fix interface below mobile breakpoint
 - [x] Fix replacement of /nuxt in build
 - [x] Integrate GitHub flow (create tree, commit and push) with nice interface
-- [x] Interface for creating first neumannssg repo (or direct to existent repo) via the oAuth flow
-- [x] Interface for switching between neumannssg repos and create new ones. (via the access code flow)
+- [x] Interface for creating first Janos repo (or direct to existent repo) via the oAuth flow
+- [x] Interface for switching between Janos repos and create new ones. (via the access code flow)
 - [x] Live update of preview
 - [x] Logging <https://github.com/webcore-it/nuxt-log> (UPDATE: Used debug instead)
 - [x] Look at <https://codesandbox.io/> it has an interesting interface
