@@ -58,8 +58,8 @@ Stringified home locals:
 ```json
 {
   "version": "0.1",
-  "name": "Neumann SSG",
-  "description": "A demonstration static site built using Neumann SSG",
+  "name": "Janos",
+  "description": "A demonstration static site built using Janos",
   "author": "Gijs van Dam",
   "contact": "https://twitter.com/gijswijs",
   "domain": "http://localhost:3000",
