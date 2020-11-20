@@ -21,6 +21,7 @@
 - [ ] Themes: ~~<https://github.com/bironthemes/biron-ghost-theme> and <https://github.com/nielsenramon/chalk> and~~ <https://github.com/spacenomads/Asteroids>
 - [ ] Use discover-helpers <https://github.com/timdp/metalsmith-discover-helpers> and discover-partials <https://github.com/timdp/metalsmith-discover-partials> for registering. Find/create something similar for nunjucks filters. (The getSource loader should probably be a replace function, like how the partials are currently handled)
 - [ ] Use the IF plugin <https://github.com/deltamualpha/metalsmith-if> instead of the using the dev-property in the metalsmith store.
+- [ ] Full file path in tooltip for files on hove in treeview repository explorer
 - [ ] (optional) <https://github.com/arccoza/metalsmith-favicons>
 - [ ] (optional) A simpler interface with a WYSIWYG markdown editor (maybe: <https://nhn.github.io/tui.editor/latest/tutorial-example02-editor-with-horizontal-preview)>
 - [ ] (optional) Check if this plugin offers better features than the current rootpath detection <https://github.com/radiovisual/metalsmith-rootpath>
@@ -78,3 +79,10 @@
 - [ ] Emoji support
 - [ ] Build MathJax with Webpack (<https://docs.mathjax.org/en/latest/web/webpack.html>). Use a boolean property in posts to load MathJax.
 - [ ] Related posts
+- [ ] (optional) Turbolinks <https://github.com/turbolinks/turbolinks>
+- [ ] (optional) Webmentions <https://mxb.dev/blog/using-webmentions-on-static-sites/>
+- [ ] Blogroll
+- [ ] Webring
+- [ ] Privacy disclaimer
+- [ ] CC Share Alike license
+- [ ] Update and Old post notices (when you've updated an old article to contain newly found information) based on a list of update dates and/or commits in the article frontmatter
