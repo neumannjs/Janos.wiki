@@ -55,7 +55,11 @@ Because the exchange of the authorizing code requires the client secret, and you
 We used an Azure function that acts as a proxy between the Janos spa and Github. It receives the client request and sends it to Github together with the secret code. It was this article that brought me on the path to this solution: <https://www.kmaschta.me/blog/2017/03/04/github-oauth-authentication-without-server/>
 That articles secures everything by working with allowedOrigins, but the whole point of Janos is that everybody with a Github account can host their own site, using Janos. That's why it uses a dynamic approach to allowedOrigins:
 
-The handler does a call to the Github API using the access token it just obtained to obtain the Github user name of the authorized user. With that username it adds [username] + '.github.io' to the allowedOrigins. If the user doesn't have access to the repository that from which the request originated, it returns an error, with a list of links to Janos sites that could be found in the repositories of the authenticated user.
+The handler does a call to the Github API using the access token it just obtained to obtain the Github user name of the authorized user. With that username it adds [username] + '.github.io' to the allowedOrigins. It proceeds requesting all repos the user has access to, and filters them on repos with the topic `janos`. From those repos it adds the property `homepage` to the `allowedOrigins` as well. This property can be set on the repo in Github, in the repository details, but confusingly it is called Website in the Github UI. This should only be set if the repository uses a custom domain for its Github Pages. If so, the `homepage` property should be set to the custom url.
+
+![Setting the homepage of a repository](./images/homepage-property.png)
+
+If the user doesn't have access to the repository that from which the request originated, it returns an error, with a list of links to Janos sites that could be found in the repositories of the authenticated user.
 
 See the code here: githubProxy/handler/index.js
 
