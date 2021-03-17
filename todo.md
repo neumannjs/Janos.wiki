@@ -51,7 +51,8 @@
 - [x] Live update of preview
 - [x] Logging <https://github.com/webcore-it/nuxt-log> (UPDATE: Used debug instead)
 - [x] Look at <https://codesandbox.io/> it has an interesting interface
-- [x] Make it possible to upload assets (images); (optional) paste screengrabs
+- [x] Make it possible to upload assets (images)
+- [x] (optional) paste screengrabs
 - [x] Make open files stateful (with a vuex store) and linked to fileContents
 - [x] Preview (with base64 encoded images and inline JavaScript and CSS)
 - [x] Setup proper debugging <https://medium.com/js-dojo/debugging-nuxt-js-with-vs-code-60a1a9e75cf6> and <https://medium.com/@robertoandres24/it-was-necessary-to-add-this-96a5a1501a78>
