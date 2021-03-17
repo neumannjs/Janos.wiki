@@ -21,7 +21,8 @@
 - [ ] Themes: ~~<https://github.com/bironthemes/biron-ghost-theme> and <https://github.com/nielsenramon/chalk> and~~ <https://github.com/spacenomads/Asteroids>
 - [ ] Use discover-helpers <https://github.com/timdp/metalsmith-discover-helpers> and discover-partials <https://github.com/timdp/metalsmith-discover-partials> for registering. Find/create something similar for nunjucks filters. (The getSource loader should probably be a replace function, like how the partials are currently handled)
 - [ ] Use the IF plugin <https://github.com/deltamualpha/metalsmith-if> instead of the using the dev-property in the metalsmith store.
-- [ ] Full file path in tooltip for files on hove in treeview repository explorer
+- [x] Full file path in tooltip for files on hove in treeview repository explorer
+- [ ] Explore [usage of web workers](https://braincoke.fr/blog/2020/03/use-web-workers-with-vue/#vue-code)
 - [ ] (optional) <https://github.com/arccoza/metalsmith-favicons>
 - [ ] (optional) A simpler interface with a WYSIWYG markdown editor (maybe: <https://nhn.github.io/tui.editor/latest/tutorial-example02-editor-with-horizontal-preview)>
 - [ ] (optional) Check if this plugin offers better features than the current rootpath detection <https://github.com/radiovisual/metalsmith-rootpath>
