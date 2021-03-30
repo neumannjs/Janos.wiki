@@ -89,3 +89,4 @@
 - [ ] CC Share Alike license
 - [ ] Update and Old post notices (when you've updated an old article to contain newly found information) based on a list of update dates and/or commits in the article frontmatter
 - [ ] Switch to a minimalist css framework, either <https://milligram.io/> or <http://getskeleton.com/> (See if we can get into the [512kb club](https://512kb.club/))
+- [ ] https://github.com/kaliber5/ember-responsive-image
