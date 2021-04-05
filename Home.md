@@ -65,14 +65,16 @@ See the code here: githubProxy/handler/index.js
 
 The whole flow now works like this.
 
-1. The Janos client starts the flow by redirecting to the authorization_endpoint (which is <https://github.com/login/oauth/authorize)> passing the client_id and state.
-2. The resource owner (the Github user) logs on and consents.
-3. Github redirects to the authorization callback url. This is also the same Proxy, because you can only have one authorization callback url. The state contains the url of the Janos so the proxy redirects back to Janos client
-4. The Janos client tries to exchange the code returned from the authorization callback for an access token at the access_token_endpoint. This endpoint is our proxy.
-5. The proxy adds the client secret to the request and passes it along to the Github API.
-6. Github passes the access token to proxy. The proxy checks if the user has access to this Janos repository and if so passes Github API response as is to the Janos client, otherwise it returns an useful error.
-7. The Nuxt Auth module determines the user is authenticated and calls the Octokit plugin.
-8. The plugin creates an Octokit plugin with the Github access token, and injects itself into the Vue context and the Vue instance by using a combined inject (see: <https://nuxtjs.org/guide/plugins/#inject-in-root-amp-context>). The plugin then uses the Vue store to dispatch three actions in a row: getRepo, getTreeSha, getFileTree
+1. The Janos client starts the flow by redirecting to the authorization_endpoint (which is <https://janos-githubproxy.azurewebsites.net/api/authorize>) passing the client_id, state and redirect_uri.
+2. The Github Proxy redirects the request to <https://github.com/login/oauth/authorize>, but replaces the client_id (so the client_id from step 1 can be anything and isn't important), the redirect_uri (so that it redirects back to the Github Proxy) and prefixes the redirect_uri from step 1 to the state. That redirect_uri prefix is used later to redirect back to the Janos client.
+3. The resource owner (the Github user) logs on and consents.
+4. Github redirects to the authorization callback url. This is the Proxy, because in step 2 we replaced the redirect_uri. Github allows only one authorization callback url and checks whether the redirect_uri is exactly similar to the callback url configured in the Github oAuth app.
+5. The callback of the Github Proxy redirects to the Janos client. It can do so because it can extract the redirect_uri from the state. This way the Github proxy can remain stateless.
+6. The Janos client tries to exchange the code returned from the authorization callback for an access token at the access_token_endpoint. This endpoint is our proxy.
+7. The proxy adds the client secret to the request and passes it along to the Github API.
+8. Github passes the access token to proxy. The proxy checks if the user has access to this Janos repository and if so passes Github API response as is to the Janos client, otherwise it returns an useful error.
+9. The Nuxt Auth module determines the user is authenticated and calls the Octokit plugin.
+10. The plugin creates an Octokit plugin with the Github access token, and injects itself into the Vue context and the Vue instance by using a combined inject (see: <https://nuxtjs.org/guide/plugins/#inject-in-root-amp-context>). The plugin then uses the Vue store to dispatch three actions in a row: getRepo, getTreeSha, getFileTree
 
 If in step 6 the proxy detects that the user doesn't have access to this client (meaning that the client runs under an url that isn't in allowedOrigins), the proxy does the following. It searches for repositories owned by the user having the `Janos` topic. If this returns results, those repo's are returned in an error response. The client will handle this error gracefully by offering links to those repositories. If there are no repositories with the `Janos` topic, the proxy will check whether [username].github.io is still available as a repository name. If so, it will return this information in an error response. The client handles this information by offering to create a Janos repository for the user. If [username].github.io it will suggest to use that name, otherwise the user is required to enter a name. The client now starts again with the oAuth flow, but the access_token_endpoint now has an extra query parameter: reponame. This parameter contains the name for the new repository. In this second oAuth flow, the proxy will create a new repository with that name, and the `Janos` topic. It will now return that repository in an error message, so that the client can redirect to it.
 
@@ -118,3 +120,19 @@ localStorage.debug = '*'
 ```
 
 After this, refresh the page. Debugging messages will now be printed to the browser console. For more info check out <https://github.com/visionmedia/debug>
+
+## IndieAuth
+
+Janos supports IndieAuth. It uses the Github Proxy authorize endpoint to do so. Using the endpoint redirects to github, just like step 1 until 4 of the oAuth2 flow. But the redirect_url now is the site requesting authentication/identification. That site will now POST to the same endpoint with the code it got from the first request. The Github Proxy authorize endpoint *does not* return an access code, (that would give someone the opportunity to impersonate you on Github) but is returns a JSON response that looks like this:
+
+```
+{
+  me: "https://www.gijsvandam.nl/"
+}
+```
+
+The url that is returned is the url configured in your public Github profile. You should configure the url of the Janos repo that you want to use for IndieAuth support. This means that you can only support IndieAuth with *one* of your Janos repos.
+
+In the metadata of `metalsmith.json` you should add this property `"indie_auth": true`. The Miksa template will add the correct rel-authorization_endpoint link in your website's header, so that websites offering IndieAuth for logging in can discover the endpoint.
+
+Under the hood this is obviously just using Github for logging in, so it is not that different than having `<a href="https://github.com/gijswijs" rel="me">github.com/gijswijs</a>` on your homepage.(See: <https://indielogin.com/setup>) but doing that would require you to give access to your Github account to another app, e.g. <IndieLogin.com>. If you don't like that, you can use Janos' native support of IndieAuth. Since Janos already has access to your Github account, it doesn't require any new authorization of apps.

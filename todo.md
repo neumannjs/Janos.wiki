@@ -61,15 +61,14 @@
 ## Todo's Miksa template
 
 - [x] Underlining headers thinner
-- [ ] Paging on the homepage
+- [x] Paging on the homepage
 - [x] Footer
 - [ ] Blockquotes styling
 - [x] Code styling with highlight.js
 - [ ] buttons and form styling
 - [ ] Table styling
-- [ ] Image sizing (see biron theme)
 - [ ] Enlarge images on click
-- [ ] Image captions
+- [x] Image captions
 - [ ] Video embeds (see biron theme)
 - [x] Math
 - [ ] Comments via github with https://utteranc.es/
