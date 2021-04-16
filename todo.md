@@ -89,3 +89,53 @@
 - [ ] Update and Old post notices (when you've updated an old article to contain newly found information) based on a list of update dates and/or commits in the article frontmatter
 - [ ] Switch to a minimalist css framework, either <https://milligram.io/> or <http://getskeleton.com/> (See if we can get into the [512kb club](https://512kb.club/))
 - [ ] https://github.com/kaliber5/ember-responsive-image
+
+
+## Full metalsmith run
+
+- Notes get pushed to master branch
+- Run metalsmith to publish the notes on the website
+- Wait for Github Pages build to finish
+- Send webmentions (using telegraph?) to brid.gy for new posts
+- Receive syndication links back from brid.gy
+- Add links to posts in markdown on master banch
+- Rerun metalsmith to publish notes with syndications links
+
+Downsides: This requires *a lot* of running metalsmith (which is slow and requires the interaction of Janos after using Quill or Monocle)
+
+- Notes get pushed to master branch as markdown AND html using ultra simple html templates (using the same nunjucks template)
+- Wait for Github Pages build to finish
+- Send webmentions (using telegraph?) to brid.gy for new posts
+- Receive syndication links back from brid.gy
+- Add links to posts in markdown on master branch
+- Run metalsmith to publish notes and update feeds. (Up until then the note was only reachable by permalink, no feeds contained a reference to it). Maybe it is possible to use <https://docs.microsoft.com/en-us/azure/azure-relay/relay-hybrid-connections-protocol> to trigger a metalsmith build.
+
+A normal Metalsmith run only needs to create the html templates.
+
+Downsides: Older posts don't get updated if the template changes.
+
+## Indieweb todos
+
+Inideweb has to many separate moving parts. The goal is to setup an Indie website in 10 minutes with Janos. So that is:
+
+- IndieAuth
+- Micropub
+- Microsub
+- Webmentions
+
+Also we want to offload as much as possible to client side. The current implementation (as of 2021-04-16) depends too much on our Azure functions.
+
+IndieAuth works ok right now.
+We use aperture for our Microsub server
+Micropub is implemented using Azure functions exclusively.
+Webmentions are being handled by webmention.io
+Brid.gy handles the backfeeding of interactions from silo's to our webmention endpoint.
+We have been using monocle as the microsub client, but alltogethernow.io seems a better option. But in the end we want all those services to be provided by Janos.
+
+- [ ] Port alltogether microsub client to Vue <https://github.com/alltogethernow/web>
+- [ ] Offload Micropub to Janos microsub client (the alltogether port). So *if* you are in Janos already, we can do without all the Azure function stuff and just update the repo directly. (share the same library between azure functions and the client)
+- [ ] Don't use Brid.gy anymore for publishing. Authenticate Twitter, Github (already done), Mastodon (and Strava?) to do all the publishing directly from the Janos client (or from the Azure function with the twitter access tokens in the jwt?)
+- [ ] Port alltogether microsub server <https://github.com/alltogethernow/server> to clientside with data synchronisation to Github. Maybe use a javascript database? <https://pouchdb.com/>. Or create a microsub server from scratch: <https://indieweb.org/Microsub-spec>
+- [ ] Send webmentions after publishing a post. (Currently not implemented, could start doing so with using <https://telegraph.p3k.io/>)
+- [ ] (less important) Built alternatives for webmention.io and brid.gy (back-feeding), although I feel those services are quite ok. It would be nice to sign up automatically, so that a new Janos user doesn't need to interact with them. (Or better, host them myself and integrate with Janos authentication.)
+
