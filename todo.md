@@ -1,5 +1,6 @@
 # To-dos
 
+- [ ] Mention Janos on http://gitter.im/metalsmith to get more feedback
 - [x] Github Bug? If you commit right before switching branches, and you switch back (fast) to the old branch, the old branch now returns the state from before the commit. Probably Github didn't parse the commit yet? Not sure how to fix this, also not 100% sure that it is because of a local caching issue.
 - [ ] Add (API) documentation <http://documentation.js.org/> <https://www.hongkiat.com/blog/source-code-comment-styling-tips/> <https://github.com/lightningnetwork/lnd/blob/master/docs/code_contribution_guidelines.md>
 - [ ] Add properties to tags (with md files?) like description, feature_image, etc.
@@ -138,4 +139,10 @@ We have been using monocle as the microsub client, but alltogethernow.io seems a
 - [ ] Port alltogether microsub server <https://github.com/alltogethernow/server> to clientside with data synchronisation to Github. Maybe use a javascript database? <https://pouchdb.com/>. Or create a microsub server from scratch: <https://indieweb.org/Microsub-spec>
 - [ ] Send webmentions after publishing a post. (Currently not implemented, could start doing so with using <https://telegraph.p3k.io/>)
 - [ ] (less important) Built alternatives for webmention.io and brid.gy (back-feeding), although I feel those services are quite ok. It would be nice to sign up automatically, so that a new Janos user doesn't need to interact with them. (Or better, host them myself and integrate with Janos authentication.)
+
+## SEO
+
+- [ ] https://github.com/garmeeh/next-seo
+- [ ] https://github.com/seopanel/Seo-Panel
+- [ ] https://developers.google.com/search/docs/beginner/intro-indexing
 
