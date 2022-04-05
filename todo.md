@@ -68,7 +68,7 @@
 - [x] Code styling with highlight.js
 - [ ] buttons and form styling
 - [ ] Table styling
-- [ ] Enlarge images on click
+- [ ] Enlarge images on click <https://www.w3docs.com/snippets/html/how-to-add-an-onclick-effect-in-css.html> <https://web.dev/browser-level-image-lazy-loading/>
 - [x] Image captions
 - [ ] Video embeds (see biron theme)
 - [x] Math
@@ -82,7 +82,7 @@
 - [ ] Build MathJax with Webpack (<https://docs.mathjax.org/en/latest/web/webpack.html>). Use a boolean property in posts to load MathJax.
 - [ ] Related posts
 - [ ] (optional) Turbolinks <https://github.com/turbolinks/turbolinks>
-- [ ] (optional) Webmentions <https://mxb.dev/blog/using-webmentions-on-static-sites/>
+- [ ] (optional) Webmentions <https://mxb.dev/blog/using-webmentions-on-static-sites/> (the client-side rendering part)
 - [ ] Blogroll
 - [ ] Webring
 - [ ] Privacy disclaimer
@@ -127,11 +127,12 @@ Inideweb has to many separate moving parts. The goal is to setup an Indie websit
 Also we want to offload as much as possible to client side. The current implementation (as of 2021-04-16) depends too much on our Azure functions.
 
 IndieAuth works ok right now.
-We use aperture for our Microsub server
+We use [aperture](https://aperture.p3k.io/) for our Microsub server
 Micropub is implemented using Azure functions exclusively.
-Webmentions are being handled by webmention.io
-Brid.gy handles the backfeeding of interactions from silo's to our webmention endpoint.
-We have been using monocle as the microsub client, but alltogethernow.io seems a better option. But in the end we want all those services to be provided by Janos.
+Receiving webmentions is handled by webmention.io
+Brid.gy handles the backfeeding of interactions from silo's to our webmention endpoint, and does the POSSE *to* silo's
+We have been using monocle as the microsub client, but *alltogethernow.io* seems a better option. But in the end we want all those services to be provided by Janos.
+[Micropublish](https://micropublish.net/) is a great micropub client. I prefer it to [Quill](https://quill.p3k.io/) becasue it supports syndication of Likes and reposts. (Alltogethernow.io does also support syndication of likes and reposts, but sometimes you want to repost a tweet that you didn't find in your Aperture feeds.)
 
 - [ ] Port alltogether microsub client to Vue <https://github.com/alltogethernow/web>
 - [ ] Offload Micropub to Janos microsub client (the alltogether port). So *if* you are in Janos already, we can do without all the Azure function stuff and just update the repo directly. (share the same library between azure functions and the client)
